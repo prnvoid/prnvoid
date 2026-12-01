@@ -170,7 +170,6 @@ The goal is not to recommend obscurity for its own sake, but to make discovery m
 - Created a 500 × 6,605 user-item matrix with 99.55% sparsity.
 - Selected the 20-factor SVD configuration through an inner-validation procedure, keeping the outer test separate from model selection.
 - Implemented audio-profile retrieval, personalized collaborative ranking, relative-popularity exploration and fallback handling for tracks without usable audio.
-- Integrated the saved Phase 1/2 artifacts into a local FastAPI application with catalogue, search, recommendation and similar-track routes.
 
 ### Evaluation snapshot
 
