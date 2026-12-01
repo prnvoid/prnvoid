@@ -10,7 +10,7 @@
 
   <h1>Hey, I'm Pranav! 👋</h1>
 
-  <h3>Data · AI/ML · Information Retrieval · Music Intelligence</h3>
+  <h3>Data Analytics · Data Preprocessing · AI/ML · Information Retrieval</h3>
 
   <p>
     Integrated M.Tech student in Artificial Intelligence and Machine Learning at VIT Bhopal.
