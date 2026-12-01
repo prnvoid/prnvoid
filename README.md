@@ -10,7 +10,7 @@
 
   <h1>Hey, I'm Pranav! 👋</h1>
 
-  <h3>Data Analytics · Data Preprocessing · AI/ML · Information Retrieval</h3>
+  <h3>Data Analytics · Data Cleaning & Preprocessing · Python & SQL · AI/ML</h3>
 
   <p>
     Integrated M.Tech student in Artificial Intelligence and Machine Learning at VIT Bhopal.
@@ -65,7 +65,7 @@ class Pranav:
 
 - 📊 Work across data exploration, cleaning, preprocessing and transformation to prepare datasets for meaningful analysis and modelling.
 - 🔍 Apply data analysis, visualization and feature engineering techniques to identify patterns and derive actionable insights.
-- 🧠 Build practical understanding of machine learning workflows, information retrieval and model evaluation.
+- 🧠 Apply machine learning workflows, information retrieval and model-evaluation techniques in practical projects.
 - 🤖 Explore generative AI, AI agents and human-centered approaches to intelligent systems.
 - 🎵 Apply these foundations to computational music intelligence, particularly recommendation systems and personalized music discovery.
 - 🎨 Complement technical work with an interest in interface prototyping and thoughtful visual design.
@@ -107,7 +107,7 @@ class Pranav:
     </td>
     <td align="center" width="33%">
       <h2>🎧</h2>
-      <b>Music Intelligence</b>
+      <b>Applied AI & Discovery</b>
       <br/><br/>
       <sub>
         Music Information Retrieval<br/>
@@ -137,7 +137,7 @@ class Pranav:
 
 **Exploring how recommendation systems can connect listeners with music beyond their familiar listening patterns.**
 
-A research-oriented project combining data preprocessing, audio representation learning, similarity search, collaborative filtering and user-controlled exploration.
+A data-driven research project combining data preprocessing, audio feature engineering, similarity search, collaborative filtering and user-controlled exploration.
 
 ### Why long-tail music matters
 
@@ -159,7 +159,7 @@ The goal is not to recommend obscurity for its own sake, but to make discovery m
 | Content-based retrieval | Cosine similarity |
 | Collaborative filtering | TruncatedSVD; 20 factors selected through inner validation |
 | Similarity search | FAISS `IndexFlatIP` exact retrieval |
-| Recommendation approach | Percentile rank fusion, metadata-based novelty and unavailable-audio fallback |
+| Recommendation framework | Configurable percentile rank fusion, metadata-based novelty and CF-only fallback |
 | Application | FastAPI with a browser-based Music Discovery interface |
 
 ### Some implementation details
@@ -169,7 +169,7 @@ The goal is not to recommend obscurity for its own sake, but to make discovery m
 - Constructed a synthetic interaction dataset involving 500 users and 14,993 user-track interactions.
 - Created a 500 × 6,605 user-item matrix with 99.55% sparsity.
 - Selected the 20-factor SVD configuration through an inner-validation procedure, keeping the outer test separate from model selection.
-- Implemented audio-profile retrieval, personalized collaborative ranking, relative-popularity exploration and fallback handling for tracks without usable audio.
+- Implemented audio-profile ranking, personalized collaborative recommendations, relative-popularity exploration and fallback handling for tracks without usable audio.
 
 ### Evaluation snapshot
 
@@ -193,7 +193,7 @@ The goal is not to recommend obscurity for its own sake, but to make discovery m
 
 ## 04 / My toolbox
 
-*An evolving collection of technologies and tools I've worked with across data, machine learning, development and creative projects.*
+*An evolving collection of tools I use and explore across data analytics, machine learning, development and creative projects.*
 
 ### Programming Languages
 
