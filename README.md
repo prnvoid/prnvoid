@@ -1,4 +1,3 @@
-
 <!-- ====================================================== -->
 <!--                    PROFILE HEADER                      -->
 <!-- ====================================================== -->
@@ -31,7 +30,6 @@
 <!--                       ABOUT ME                         -->
 <!-- ====================================================== -->
 
-
 ## 01 / About me
 
 ```python
@@ -55,6 +53,7 @@ class Pranav:
         "Music Information Retrieval",
         "Recommendation Systems",
         "User Preference Modelling",
+        "Long-Tail Music Discovery",
     ]
 
     currently_developing = [
@@ -66,7 +65,7 @@ class Pranav:
 
 - 📊 Work across data exploration, cleaning, preprocessing and transformation to prepare datasets for meaningful analysis and modelling.
 - 🔍 Apply data analysis, visualization and feature engineering techniques to identify patterns and derive actionable insights.
-- 🧠 Build an understanding of machine learning workflows, information retrieval and model evaluation, with an emphasis on practical applications.
+- 🧠 Build practical understanding of machine learning workflows, information retrieval and model evaluation.
 - 🤖 Explore generative AI, AI agents and human-centered approaches to intelligent systems.
 - 🎵 Apply these foundations to computational music intelligence, particularly recommendation systems and personalized music discovery.
 - 🎨 Complement technical work with an interest in interface prototyping and thoughtful visual design.
@@ -114,7 +113,7 @@ class Pranav:
         Music Information Retrieval<br/>
         Recommendation Systems<br/>
         Audio Feature Extraction<br/>
-        Taste Modelling
+        Long-Tail Discovery
       </sub>
     </td>
   </tr>
@@ -136,43 +135,56 @@ class Pranav:
   <img src="https://img.shields.io/badge/EXPLORE%20PROJECT-7C6EE6?style=for-the-badge&logo=github&logoColor=white" alt="Explore project"/>
 </a>
 
-**An exploration of data-driven music discovery, personalized recommendations and the long-tail problem.**
+**Exploring how recommendation systems can connect listeners with music beyond their familiar listening patterns.**
 
-A project that brings together several of my interests: data preprocessing, feature extraction, similarity search, collaborative filtering and machine learning.
+A research-oriented project combining data preprocessing, audio representation learning, similarity search, collaborative filtering and user-controlled exploration.
 
-**Inside the project**
+### Why long-tail music matters
 
-| Area | Implementation |
+Music can be more than entertainment: it can become part of how people explore identity, express emotions, revisit memories and connect with communities. Niche genres, independent artists and underground scenes also carry distinctive aesthetics, histories and forms of cultural expression that are not always reflected by mainstream popularity.
+
+Recommendation systems influence what listeners encounter. When discovery repeatedly favours already familiar or highly exposed music, relevant work from less-visible scenes can be harder to find. This project explores a different possibility: using musical similarity and preference signals to create pathways between what a listener already enjoys and unfamiliar music they may find meaningful.
+
+The goal is not to recommend obscurity for its own sake, but to make discovery more personal—balancing relevance, familiarity and exploration.
+
+### Inside the project
+
+| Area | Current implementation |
 |:--|:--|
 | Dataset | Free Music Archive (FMA Small) |
-| Data processing | Metadata cleaning, missing-value handling and dataset alignment |
-| Audio analysis | MFCC, Chroma, Spectral Contrast, Tonnetz |
-| Feature extraction | Librosa |
-| Content-based retrieval | Cosine Similarity |
-| Collaborative filtering | Rank-50 SVD |
-| Similarity search | FAISS IndexFlatIP |
-| Recommendation approach | Hybrid filtering with cold-start fallback |
+| Working catalogue | 8,000 tracks across 8 top-level genres |
+| Audio analysis | MFCC, Chroma CENS, Spectral Contrast, Tonnetz |
+| Feature extraction | Librosa 0.11.0 |
+| Audio representation | 45-dimensional, family-balanced and L2-normalized vectors |
+| Content-based retrieval | Cosine similarity |
+| Collaborative filtering | TruncatedSVD; 20 factors selected through inner validation |
+| Similarity search | FAISS `IndexFlatIP` exact retrieval |
+| Recommendation approach | Percentile rank fusion, metadata-based novelty and unavailable-audio fallback |
+| Application | FastAPI with a browser-based Music Discovery interface |
 
-**Some implementation details**
+### Some implementation details
 
-- Worked with 8,000 tracks across 8 genres from the FMA Small dataset.
-- Extracted 45-dimensional audio feature representations using Librosa.
-- Constructed an interaction matrix involving 500 simulated users and 4,978 tracks.
-- Processed 14,873 user–track interactions, with approximately 99.4% matrix sparsity.
-- Implemented SVD-based collaborative filtering and audio-based similarity retrieval.
-- Explored content-based fallback recommendations for tracks without interaction history.
+- Extracted 45-dimensional audio representations for 7,997 of the 8,000 catalogue tracks.
+- Built an exact FAISS index over L2-normalized audio vectors.
+- Constructed a synthetic interaction dataset involving 500 users and 14,993 user-track interactions.
+- Created a 500 × 6,605 user-item matrix with 99.55% sparsity.
+- Selected the 20-factor SVD configuration through an inner-validation procedure, keeping the outer test separate from model selection.
+- Implemented audio-profile retrieval, personalized collaborative ranking, relative-popularity exploration and fallback handling for tracks without usable audio.
+- Integrated the saved Phase 1/2 artifacts into a local FastAPI application with catalogue, search, recommendation and similar-track routes.
 
-**Preliminary evaluation**
+### Evaluation snapshot
 
-| Metric | Result |
+| Evaluation | Result |
 |:--|--:|
-| Precision@10 | 0.112 |
-| Recall@10 | 0.190 |
-| F1@10 | 0.141 |
+| Audio genre Precision@10 proxy | 30.36% |
+| Random expected genre precision | 12.50% |
+| Audio genre precision lift over random | 2.43× |
+| Held-out audio queries | 1,600 |
+| Indexed audio tracks | 7,997 |
 
-<sub>Evaluation uses simulated user interactions and should be interpreted as preliminary.</sub>
+<sub>Genre agreement is a broad-label proxy, not ground-truth musical similarity. Collaborative-filtering and hybrid-ranking experiments use simulated interactions and are reported separately in the project README.</sub>
 
-**Research directions:** Data-driven personalization · Long-tail discovery · Cold-start recommendation · User preference modelling · Serendipity.
+**Research directions:** Music discovery · Long-tail exposure · Cold-start recommendation · User preference modelling · Serendipity · Human-centered evaluation.
 
 <br/>
 
@@ -218,6 +230,7 @@ A project that brings together several of my interests: data preprocessing, feat
   <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>
   <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
   <img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="VS Code"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
 </p>
 
 ### Cloud & Platforms
@@ -249,6 +262,9 @@ A project that brings together several of my interests: data preprocessing, feat
   <img src="https://img.shields.io/badge/Feature%20Engineering-6C63FF?style=flat-square" alt="Feature engineering"/>
   <img src="https://img.shields.io/badge/Model%20Evaluation-6C63FF?style=flat-square" alt="Model evaluation"/>
   <img src="https://img.shields.io/badge/Information%20Retrieval-7C6EE6?style=flat-square" alt="Information retrieval"/>
+  <img src="https://img.shields.io/badge/Recommendation%20Systems-7C6EE6?style=flat-square" alt="Recommendation systems"/>
+  <img src="https://img.shields.io/badge/Music%20Information%20Retrieval-7C6EE6?style=flat-square" alt="Music information retrieval"/>
+  <img src="https://img.shields.io/badge/Long--Tail%20Discovery-7C6EE6?style=flat-square" alt="Long-tail discovery"/>
   <img src="https://img.shields.io/badge/Generative%20AI-7C6EE6?style=flat-square" alt="Generative AI"/>
   <img src="https://img.shields.io/badge/AI%20Agents-7C6EE6?style=flat-square" alt="AI Agents"/>
   <img src="https://img.shields.io/badge/Human--Centered%20AI-7C6EE6?style=flat-square" alt="Human centered AI"/>
@@ -260,15 +276,13 @@ A project that brings together several of my interests: data preprocessing, feat
 
 <br/>
 
-
-
 ## 06 / Currently in rotation 🎧
 
 *Because there's always something playing in the background.*
 
 | | |
 |:---:|:---|
-| <a href="https://spotify-github-profile.kittinanx.com/api/view?uid=e75kkznvjoyib1xqg9nl8bs95&redirect=true"><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=e75kkznvjoyib1xqg9nl8bs95&cover_image=true&theme=default&show_offline=false&background_color=3e1437&interchange=false&profanity=false&hide_remaster=false&bar_color_cover=true&bar_color=161d83" width="300" alt="Spotify Now Playing"/></a> | **One track. Another rabbit hole.**<br/><br/>I'm usually drawn in by something small - an unfamiliar intrument texture, an unexpected sample, a production detail or a name buried in the credits.<br/><br/>Then come the liner notes, obscure labels, adjacent releases and three discographies I didn't intend to explore.<br/><br/>**THE LISTENING PROCESS**<br/><br/>A sound → a discovery → a rabbit hole → repeat.<br/><br/><sub>Always listening, ditching stagnancy.</sub> |
+| <a href="https://spotify-github-profile.kittinanx.com/api/view?uid=e75kkznvjoyib1xqg9nl8bs95&redirect=true"><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=e75kkznvjoyib1xqg9nl8bs95&cover_image=true&theme=default&show_offline=false&background_color=3e1437&interchange=false&profanity=false&hide_remaster=false&bar_color_cover=true&bar_color=161d83" width="300" alt="Spotify Now Playing"/></a> | **One track. Another rabbit hole.**<br/><br/>I'm usually drawn in by something small — an unfamiliar instrument texture, an unexpected sample, a production detail or a name buried in the credits.<br/><br/>Then come the liner notes, obscure labels, adjacent releases and three discographies I didn't intend to explore.<br/><br/>**THE LISTENING PROCESS**<br/><br/>A sound → a discovery → a rabbit hole → repeat.<br/><br/><sub>Always listening, ditching stagnancy.</sub> |
 
 <!-- ====================================================== -->
 <!--                       CONNECT                           -->
@@ -295,5 +309,3 @@ A project that brings together several of my interests: data preprocessing, feat
   </a>
 
 </div>
-
-<br/>
